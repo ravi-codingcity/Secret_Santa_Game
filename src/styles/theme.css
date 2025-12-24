@@ -1,0 +1,699 @@
+/* ========================================
+   Christmas Theme CSS Variables & Styles
+   Compact Layout with Side Leaderboard
+   ======================================== */
+
+:root {
+  /* Christmas Colors */
+  --christmas-red: #c41e3a;
+  --christmas-red-dark: #8b0000;
+  --christmas-green: #228b22;
+  --christmas-green-dark: #006400;
+  --christmas-gold: #ffd700;
+  --christmas-gold-dark: #b8860b;
+  --snow-white: #fffafa;
+  --midnight-blue: #191970;
+  
+  /* Card Colors */
+  --card-back: linear-gradient(135deg, var(--christmas-red) 0%, var(--christmas-red-dark) 100%);
+  --card-front: linear-gradient(135deg, var(--snow-white) 0%, #f0f0f0 100%);
+  
+  /* Shadows */
+  --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.4);
+  
+  /* Transitions */
+  --flip-duration: 0.6s;
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #0c1445 0%, #1a237e 50%, #283593 100%);
+  color: var(--snow-white);
+}
+
+/* Snowfall Animation */
+.snowflakes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: white;
+  font-size: 1rem;
+  animation: snowfall linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes snowfall {
+  0% { transform: translateY(-10px) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* ========================================
+   Name Input Screen
+   ======================================== */
+.name-input-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.name-input-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 40px 50px;
+  text-align: center;
+  border: 3px solid var(--christmas-gold);
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+  max-width: 400px;
+  width: 90%;
+}
+
+.welcome-icon {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.welcome-title {
+  font-size: 2.5rem;
+  color: var(--christmas-gold);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin-bottom: 5px;
+}
+
+.welcome-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+}
+
+.name-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.name-form label {
+  color: var(--snow-white);
+  font-size: 1rem;
+}
+
+.name-form input {
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  border: 2px solid var(--christmas-green);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  text-align: center;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.name-form input:focus {
+  border-color: var(--christmas-gold);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.name-form input::placeholder {
+  color: #999;
+}
+
+.name-form button {
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, var(--christmas-red) 0%, var(--christmas-red-dark) 100%);
+  color: white;
+  border: 2px solid var(--christmas-gold);
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.name-form button:hover:not(:disabled) {
+  transform: scale(1.02);
+  box-shadow: 0 5px 20px rgba(196, 30, 58, 0.5);
+}
+
+.name-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.decorative-gifts {
+  margin-top: 25px;
+  font-size: 1.5rem;
+  letter-spacing: 10px;
+}
+
+/* ========================================
+   Main Game Layout
+   ======================================== */
+.app-container {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-layout {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+  max-height: calc(100vh - 20px);
+  overflow: hidden;
+  justify-content: center;
+}
+
+/* Left Side - Game Area */
+.game-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 500px;
+  overflow: hidden;
+}
+
+/* Compact Header */
+.game-header {
+  margin-bottom: 10px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.game-title {
+  font-size: 1.5rem;
+  color: var(--christmas-gold);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+
+.game-title span {
+  color: var(--christmas-red);
+}
+
+.player-name {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: var(--snow-white);
+}
+
+.header-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.target-gift {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.target-gift .gift-emoji {
+  font-size: 1.5rem;
+}
+
+.target-gift strong {
+  color: var(--christmas-gold);
+}
+
+/* Timer Styles - Compact */
+.timer-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 6px 15px;
+  border-radius: 20px;
+}
+
+.timer-label {
+  font-size: 1rem;
+}
+
+.timer {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--christmas-gold);
+  font-family: 'Courier New', monospace;
+  min-width: 70px;
+}
+
+/* Game Board - Compact */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  flex: 1;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  max-height: calc(100vh - 120px);
+  max-width: 450px;
+  align-content: center;
+}
+
+/* Right Sidebar - Leaderboard */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+}
+
+/* Leaderboard Styles - Sidebar */
+.leaderboard {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 15px;
+  border: 2px solid var(--christmas-gold);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.leaderboard-title {
+  font-size: 1.1rem;
+  color: var(--christmas-gold);
+  text-align: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.leaderboard-list {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.leaderboard-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  margin: 4px 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.leaderboard-item:hover {
+  transform: translateX(3px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.leaderboard-rank {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--christmas-gold);
+  min-width: 25px;
+}
+
+.leaderboard-rank.gold { color: #ffd700; }
+.leaderboard-rank.silver { color: #c0c0c0; }
+.leaderboard-rank.bronze { color: #cd7f32; }
+
+.leaderboard-player {
+  flex: 1;
+  margin-left: 8px;
+  color: var(--snow-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80px;
+}
+
+.leaderboard-time {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  color: var(--christmas-green);
+  font-size: 0.85rem;
+}
+
+.no-scores {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 20px 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.clear-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.6);
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  border-radius: 15px;
+  cursor: pointer;
+  margin-top: auto;
+  transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Card Styles - Compact */
+.card-container {
+  perspective: 800px;
+  width: 100%;
+  max-width: 95px;
+  aspect-ratio: 1;
+  margin: auto;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-duration) ease-in-out;
+  cursor: pointer;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card.disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover:not(.disabled) .card-face {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.card-back {
+  background: var(--card-back);
+  border: 2px solid var(--christmas-gold);
+}
+
+.card-back-icon {
+  font-size: 1.8rem;
+}
+
+.card-back-text {
+  font-size: 0.55rem;
+  color: var(--snow-white);
+  margin-top: 2px;
+  font-weight: bold;
+}
+
+.card-front {
+  background: var(--card-front);
+  transform: rotateY(180deg);
+  border: 2px solid var(--christmas-green);
+}
+
+.card-emoji {
+  font-size: 1.8rem;
+}
+
+.card-name {
+  font-size: 0.5rem;
+  color: var(--christmas-green-dark);
+  margin-top: 2px;
+  font-weight: bold;
+  text-align: center;
+  padding: 0 2px;
+  line-height: 1.1;
+}
+
+/* Win Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #1a472a 0%, #2d5a27 100%);
+  border-radius: 20px;
+  padding: 30px 40px;
+  text-align: center;
+  max-width: 360px;
+  width: 90%;
+  border: 3px solid var(--christmas-gold);
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  color: var(--christmas-gold);
+  margin-bottom: 15px;
+}
+
+.modal-gift {
+  font-size: 4rem;
+  margin: 15px 0;
+  animation: bounce 0.6s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.modal-message {
+  font-size: 1rem;
+  color: var(--snow-white);
+  margin-bottom: 10px;
+}
+
+.modal-time {
+  font-size: 1.3rem;
+  color: var(--christmas-gold);
+  font-family: 'Courier New', monospace;
+  margin-bottom: 20px;
+}
+
+.play-again-btn {
+  background: linear-gradient(135deg, var(--christmas-red) 0%, var(--christmas-red-dark) 100%);
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  font-size: 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid var(--christmas-gold);
+  font-weight: bold;
+}
+
+.play-again-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(196, 30, 58, 0.5);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 900px) {
+  .game-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .game-area {
+    max-width: 100%;
+  }
+  
+  .sidebar {
+    width: 100%;
+    max-width: 500px;
+    max-height: 130px;
+  }
+  
+  .leaderboard {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px;
+  }
+  
+  .leaderboard-title {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    margin-bottom: 0;
+    margin-right: 12px;
+    padding-bottom: 0;
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    padding-right: 12px;
+    font-size: 0.9rem;
+  }
+  
+  .leaderboard-list {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 3px 0;
+  }
+  
+  .leaderboard-item {
+    flex-shrink: 0;
+    min-width: 100px;
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+  
+  .clear-btn {
+    margin-top: 0;
+    margin-left: auto;
+  }
+  
+  .game-board {
+    max-height: calc(100vh - 260px);
+    max-width: 400px;
+  }
+  
+  .card-container {
+    max-width: 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-container {
+    padding: 6px;
+  }
+  
+  .game-board {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 8px;
+    max-height: calc(100vh - 240px);
+    max-width: 320px;
+  }
+  
+  .card-container {
+    max-width: 65px;
+  }
+  
+  .header-top {
+    flex-direction: row;
+    gap: 5px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .header-info {
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 10px;
+  }
+  
+  .target-gift {
+    font-size: 0.85rem;
+  }
+  
+  .target-gift .gift-emoji {
+    font-size: 1.2rem;
+  }
+  
+  .timer-container {
+    padding: 4px 10px;
+  }
+  
+  .timer {
+    font-size: 1.1rem;
+    min-width: 55px;
+  }
+  
+  .game-title {
+    font-size: 1.1rem;
+  }
+  
+  .player-name {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+  }
+  
+  .card-emoji {
+    font-size: 1.4rem;
+  }
+  
+  .card-back-icon {
+    font-size: 1.4rem;
+  }
+  
+  .card-name, .card-back-text {
+    font-size: 0.45rem;
+  }
+  
+  .sidebar {
+    max-height: 100px;
+  }
+}
